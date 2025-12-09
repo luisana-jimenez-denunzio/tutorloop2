@@ -1,0 +1,1010 @@
+
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Tutor Chat - TutorLoop</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2b8cee",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .selected-day {
+            background-color: #2b8cee !important;
+            color: white !important;
+        }
+
+        .selected-time {
+            background-color: #2b8cee !important;
+            color: white !important;
+        }
+
+        .today {
+            background-color: #e6f3ff !important;
+            color: #2b8cee !important;
+            font-weight: bold;
+        }
+
+        .active-chat {
+            background-color: rgba(43, 140, 238, 0.1) !important;
+            border-left: 3px solid #2b8cee !important;
+        }
+
+        .online-dot {
+            background-color: #22c55e;
+        }
+
+        .offline-dot {
+            background-color: #ef4444;
+        }
+    </style>
+</head>
+
+<body class="font-display">
+    <div
+        class="relative flex h-screen min-h-screen w-full flex-col bg-background-light dark:bg-background-dark group/design-root overflow-hidden">
+        <div class="flex h-full flex-row">
+            <aside
+                class="flex h-full w-64 flex-col justify-between border-r border-gray-200 dark:border-gray-700 bg-white dark:bg-background-dark p-4">
+                <div class="flex flex-col gap-4">
+                    <div id="current-user-info" class="flex items-center gap-3">
+                        <!-- Current user info will be loaded here -->
+                    </div>
+                    <nav class="flex flex-col gap-2 mt-4">
+                        <a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
+                            href="TutorMain.html">
+                            <span class="material-symbols-outlined text-slate-800 dark:text-slate-200">dashboard</span>
+                            <p class="text-slate-800 dark:text-slate-200 text-sm font-medium leading-normal">Dashboard
+                            </p>
+                        </a>
+                        <a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 dark:bg-primary/20"
+                            href="#">
+                            <span class="material-symbols-outlined text-primary font-bold">chat</span>
+                            <p class="text-primary text-sm font-bold leading-normal">Messages</p>
+                        </a>
+                    </nav>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <div class="flex flex-col gap-1 border-t border-gray-200 dark:border-gray-700 pt-4">
+                        <a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
+                            href="SettingsTutor.html">
+                            <span class="material-symbols-outlined text-slate-800 dark:text-slate-200">settings</span>
+                            <p class="text-slate-800 dark:text-slate-200 text-sm font-medium leading-normal">Settings
+                            </p>
+                        </a>
+                        <a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
+                            href="Login.html">
+                            <span class="material-symbols-outlined text-slate-800 dark:text-slate-200">logout</span>
+                            <p class="text-slate-800 dark:text-slate-200 text-sm font-medium leading-normal">Log Out</p>
+                        </a>
+                    </div>
+                </div>
+            </aside>
+            <main class="flex-1 flex flex-row">
+                <div
+                    class="w-80 flex-shrink-0 bg-background-light dark:bg-background-dark border-r border-gray-200 dark:border-gray-700 flex flex-col">
+                    <div class="p-4 border-b border-gray-200 dark:border-gray-700">
+                        <h2 class="text-slate-900 dark:text-white text-lg font-bold">Messages</h2>
+                        <div class="relative mt-4">
+                            <span
+                                class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500">search</span>
+                            <input id="search-chats"
+                                class="w-full pl-10 pr-4 py-2 rounded-lg border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:ring-primary focus:border-primary"
+                                placeholder="Search chats..." type="text" />
+                        </div>
+                    </div>
+                    <div id="chat-list" class="flex-1 overflow-y-auto">
+                        <div class="p-2 space-y-1">
+                            <!-- Chat list will be dynamically loaded here -->
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="flex-1 flex flex-col border-r border-gray-200 dark:border-gray-700 bg-white dark:bg-background-dark">
+                    <div id="chat-header"
+                        class="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
+                        <div class="flex items-center gap-3">
+                            <div id="chat-user-avatar" class="relative">
+                                <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10"
+                                    data-alt="User profile picture"
+                                    style='background-image: url("https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80");'>
+                                </div>
+                                <span id="chat-user-status"
+                                    class="absolute bottom-0 right-0 block h-2.5 w-2.5 rounded-full ring-2 ring-white dark:ring-background-dark"></span>
+                            </div>
+                            <div class="flex flex-col">
+                                <h2 id="chat-user-name" class="text-slate-900 dark:text-white text-base font-bold">Select a tutee</h2>
+                                <p id="chat-user-status-text" class="text-slate-500 dark:text-slate-400 text-xs font-medium">Select a chat to start messaging</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <a id="video-call-btn" href="videocallTutor.html"
+                                class="hidden flex items-center justify-center gap-2 px-4 py-2 bg-green-500 hover:bg-green-600 text-white rounded-lg text-sm font-medium transition-colors">
+                                <span class="material-symbols-outlined text-sm">videocam</span>
+                                Start Video Call
+                            </a>
+                            <button id="more-options-btn" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-700 hidden">
+                                <span class="material-symbols-outlined text-slate-600 dark:text-slate-300">more_horiz</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="chat-messages" class="flex-1 overflow-y-auto p-6 space-y-6">
+                        <div class="flex items-center justify-center h-full">
+                            <div class="text-center text-gray-500 dark:text-gray-400">
+                                <span class="material-symbols-outlined text-5xl mb-4">chat</span>
+                                <p class="text-lg">Select a tutee to start messaging</p>
+                                <p class="text-sm mt-2">Your conversations will appear here</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4 border-t border-gray-200 dark:border-gray-700">
+                        <div class="relative">
+                            <input id="message-input"
+                                class="w-full pl-4 pr-12 py-3 rounded-xl border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:ring-primary focus:border-primary"
+                                placeholder="Type your message here..." type="text" disabled />
+                            <button id="send-btn"
+                                class="absolute right-2 top-1/2 -translate-y-1/2 bg-primary text-white rounded-lg h-9 w-9 flex items-center justify-center hover:bg-primary/90"
+                                disabled>
+                                <span class="material-symbols-outlined text-lg">send</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <aside class="w-96 flex-shrink-0 bg-white dark:bg-background-dark p-6 flex flex-col gap-6">
+                    <div class="flex px-4 py-3">
+                        <a id="dynamic-video-call-btn" href="#"
+                            class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 flex-1 bg-green-500 hover:bg-green-600 text-white gap-2 text-base font-bold leading-normal tracking-[0.015em]">
+                            <span class="material-symbols-outlined text-white">videocam</span>
+                            <span class="truncate">Start Video Call</span>
+                        </a>
+                    </div>
+                    <div class="border-t border-gray-200 dark:border-gray-700"></div>
+                    <h3 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4">
+                        Schedule a Session</h3>
+                    <div class="flex flex-wrap items-center justify-center">
+                        <div class="flex w-full flex-col gap-0.5">
+                            <div class="flex items-center p-1 justify-between">
+                                <button id="prev-month"
+                                    class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800">
+                                    <span
+                                        class="material-symbols-outlined text-slate-800 dark:text-slate-200 text-lg">chevron_left</span>
+                                </button>
+                                <p id="current-month"
+                                    class="text-slate-900 dark:text-white text-base font-bold leading-tight flex-1 text-center">
+                                    October 2024</p>
+                                <button id="next-month"
+                                    class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800">
+                                    <span
+                                        class="material-symbols-outlined text-slate-800 dark:text-slate-200 text-lg">chevron_right</span>
+                                </button>
+                            </div>
+                            <div id="calendar-days" class="grid grid-cols-7">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-2 px-4">
+                        <h4 id="available-times-title" class="text-sm font-bold text-slate-800 dark:text-slate-200">
+                            Available Times</h4>
+                        <div id="time-slots" class="flex gap-2 flex-wrap">
+                        </div>
+                    </div>
+                    <div class="flex px-4 pt-3 mt-auto">
+                        <button id="propose-time-btn"
+                            class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 flex-1 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] hover:bg-primary/90">
+                            <span class="truncate">Propose Selected Time</span>
+                        </button>
+                    </div>
+                </aside>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        
+        // Global değişkenler
+        let socket = null;
+        let currentRoomId = null;
+        let currentChatUser = null;
+        let currentUser = null;
+        
+        // Takvim değişkenleri
+        let currentDate = new Date();
+        let selectedDay = null;
+        let selectedTime = null;
+
+        // Uygulamayı başlat
+        initializeApp();
+
+        // Arayüz Elementleri
+        const messageInput = document.getElementById('message-input');
+        const sendButton = document.getElementById('send-btn');
+        const chatMessages = document.getElementById('chat-messages');
+        const chatHeader = document.getElementById('chat-header');
+        const searchChats = document.getElementById('search-chats');
+        const videoCallBtn = document.getElementById('video-call-btn');
+        const dynamicVideoCallBtn = document.getElementById('dynamic-video-call-btn');
+        const moreOptionsBtn = document.getElementById('more-options-btn');
+
+        // Uygulamayı başlatma fonksiyonu
+        function initializeApp() {
+            // Mevcut kullanıcıyı al (tutor)
+            const currentUserData = JSON.parse(localStorage.getItem('currentUser') || '{}');
+            if (!currentUserData.id) {
+                window.location.href = 'Login.html';
+                return;
+            }
+            
+            // Kullanıcının en güncel bilgilerini tutorLoopUsers'dan al
+            const users = JSON.parse(localStorage.getItem('tutorLoopUsers') || '[]');
+            const updatedUser = users.find(u => u.id === currentUserData.id);
+            
+            if (updatedUser) {
+                currentUser = updatedUser;
+                // currentUser'ı da güncelle
+                localStorage.setItem('currentUser', JSON.stringify(updatedUser));
+            } else {
+                currentUser = currentUserData;
+            }
+            
+            // Eğer kullanıcı tutee ise, tutee sayfasına yönlendir
+            if (currentUser.role === 'tutee') {
+                alert('You are logged in as a tutee. Redirecting to tutee chat page...');
+                window.location.href = 'chat.html'; // veya tutee chat sayfanız
+                return;
+            }
+            
+            // Kullanıcı bilgilerini göster
+            displayCurrentUserInfo();
+            
+            // Kayıtlı tutee'leri yükle
+            loadTuteeChats();
+            
+            // Socket bağlantısını başlat
+            initializeSocket();
+            
+            // Takvimi oluştur
+            generateCalendar();
+        }
+
+        // Mevcut kullanıcı bilgilerini gösterme
+        function displayCurrentUserInfo() {
+            const userInfoDiv = document.getElementById('current-user-info');
+            
+            const defaultAvatar = 'https://lh3.googleusercontent.com/aida-public/AB6AXuAr1w1sMZLdin_sEK-c85pPAKihh4OU7P1i7WzIVe8ZiembKxcd-VOPLtF-6fFysYzQeShyi9uFKYOcYIN_O0Niga0VyBFRUJsnbNB-1J9MWuePu1dzk6C1LjSOcGN2oGxxTJYKkL48OsoGKOGPOS8coYkFwFZC9OkX247PBYoPP-NWs6F6nlKp-O-Nc3_qvURoKWcobZkNVHauHdJ1oqieviXgl1NNAyeyZB2tufjDwrp5sYXNPGntMPxw7LiIj-PgPFObL2ae6S0';
+            
+            userInfoDiv.innerHTML = `
+                <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10"
+                    data-alt="User profile picture"
+                    style='background-image: url("${currentUser.profileImage || defaultAvatar}");'>
+                </div>
+                <div class="flex flex-col">
+                    <h1 class="text-slate-900 dark:text-white text-base font-medium leading-normal">${currentUser.fullName || 'Tutor'}</h1>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">Tutor</p>
+                </div>
+            `;
+        }
+
+        // Kayıtlı tutee'leri yükleme fonksiyonu - DÜZELTİLDİ
+        function loadTuteeChats() {
+            const chatList = document.getElementById('chat-list').querySelector('.p-2');
+            const users = JSON.parse(localStorage.getItem('tutorLoopUsers') || '[]');
+            
+            console.log('All users:', users);
+            console.log('Current user (tutor):', currentUser);
+            
+            // Sadece role === 'tutee' olanları filtrele
+            const tutees = users.filter(user => {
+                // Kendi kullanıcıyı hariç tut
+                if (user.id === currentUser.id) return false;
+                
+                // Profile tamamlanmamış kullanıcıları hariç tut
+                if (!user.profileCompleted) return false;
+                
+                // Sadece role === 'tutee' olanları al
+                return user.role === 'tutee';
+            });
+            
+            console.log('Filtered tutees:', tutees);
+            
+            if (tutees.length === 0) {
+                chatList.innerHTML = `
+                    <div class="text-center text-gray-500 dark:text-gray-400 py-8">
+                        <span class="material-symbols-outlined text-4xl mb-2">person</span>
+                        <p>No tutees found</p>
+                        <p class="text-sm mt-2">Tutees will appear here after they create profiles</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Chat butonları oluştur
+            chatList.innerHTML = '';
+            tutees.forEach(tutee => {
+                // Chat room ID oluştur
+                const roomId = getChatRoomId(currentUser.id, tutee.id);
+                
+                // Son mesajı al
+                const messages = JSON.parse(localStorage.getItem(`chat_${roomId}`) || '[]');
+                let lastMessage = messages.length > 0 ? messages[messages.length - 1] : null;
+                let lastMessageText = lastMessage ? lastMessage.message : 'No messages yet';
+                let lastMessageTime = lastMessage ? formatMessageTime(lastMessage.timestamp) : '';
+                
+                // Online durumu
+                const isOnline = Math.random() > 0.5;
+                
+                const chatButton = document.createElement('button');
+                chatButton.className = 'chat-btn flex items-start gap-3 p-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/50 w-full text-left';
+                chatButton.setAttribute('data-room-id', roomId);
+                chatButton.setAttribute('data-user-id', tutee.id);
+                chatButton.setAttribute('data-user-name', tutee.fullName);
+                chatButton.setAttribute('data-user-image', tutee.profileImage || 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80');
+                chatButton.setAttribute('data-user-headline', tutee.headline || 'Student');
+                chatButton.setAttribute('data-online', isOnline);
+                
+                chatButton.innerHTML = `
+                    <div class="relative">
+                        <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10"
+                            data-alt="User profile picture of ${tutee.fullName}"
+                            style='background-image: url("${tutee.profileImage || 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80'}");'>
+                        </div>
+                        ${isOnline ? '<span class="absolute bottom-0 right-0 block h-2.5 w-2.5 rounded-full bg-green-500 ring-2 ring-white dark:ring-background-dark"></span>' : ''}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex justify-between items-center gap-2">
+                            <div>
+                                <h3 class="text-sm font-medium text-slate-900 dark:text-white">${tutee.fullName}</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">${tutee.headline || 'Student'}</p>
+                            </div>
+                            <span class="text-xs text-slate-500 dark:text-slate-400 flex-shrink-0">${lastMessageTime}</span>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-1 truncate">
+                            ${lastMessageText}
+                        </p>
+                    </div>
+                `;
+                
+                chatList.appendChild(chatButton);
+            });
+            
+            // Chat butonlarına tıklama event'i ekle
+            attachChatButtonEvents();
+        }
+
+        // Chat room ID oluşturma fonksiyonu
+        function getChatRoomId(userId1, userId2) {
+            const ids = [userId1, userId2].sort();
+            return `chat_${ids[0]}_${ids[1]}`;
+        }
+
+        // Zaman formatlama fonksiyonu
+        function formatMessageTime(timestamp) {
+            if (!timestamp) return '';
+            
+            const messageDate = new Date(timestamp);
+            const now = new Date();
+            const diffMs = now - messageDate;
+            const diffMins = Math.floor(diffMs / 60000);
+            const diffHours = Math.floor(diffMs / 3600000);
+            const diffDays = Math.floor(diffMs / 86400000);
+            
+            if (diffMins < 1) return 'Just now';
+            if (diffMins < 60) return `${diffMins}m ago`;
+            if (diffHours < 24) return `${diffHours}h ago`;
+            if (diffDays < 7) return `${diffDays}d ago`;
+            
+            return messageDate.toLocaleDateString();
+        }
+
+        // Chat butonlarına event ekleme
+        function attachChatButtonEvents() {
+            document.querySelectorAll('.chat-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const roomId = this.getAttribute('data-room-id');
+                    const userId = this.getAttribute('data-user-id');
+                    const userName = this.getAttribute('data-user-name');
+                    const userImage = this.getAttribute('data-user-image');
+                    const userHeadline = this.getAttribute('data-user-headline');
+                    const online = this.getAttribute('data-online') === 'true';
+                    
+                    document.querySelectorAll('.chat-btn').forEach(btn => {
+                        btn.classList.remove('active-chat');
+                    });
+                    
+                    this.classList.add('active-chat');
+                    
+                    loadChat(roomId, userId, userName, userImage, userHeadline, online);
+                });
+            });
+        }
+
+        // Chat arama
+        searchChats.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const chatButtons = document.querySelectorAll('.chat-btn');
+            
+            chatButtons.forEach(button => {
+                const userName = button.getAttribute('data-user-name').toLowerCase();
+                const userElement = button.querySelector('h3').textContent.toLowerCase();
+                
+                if (userName.includes(searchTerm) || userElement.includes(searchTerm)) {
+                    button.style.display = 'flex';
+                } else {
+                    button.style.display = 'none';
+                }
+            });
+        });
+
+        // Socket bağlantısını başlatma fonksiyonu
+        function initializeSocket() {
+            if (socket) {
+                socket.disconnect();
+            }
+            
+            socket = io('http://localhost:3001');
+            
+            socket.on('connect', () => {
+                console.log('Socket connected');
+            });
+
+            socket.on('receive_message', (data) => {
+                if (data.roomId === currentRoomId) {
+                    displayMessage(data);
+                    saveMessageToLocalStorage(data);
+                    updateChatList();
+                }
+            });
+
+            socket.on('session_proposed', (data) => {
+                if (data.roomId === currentRoomId) {
+                    displayMessage(data);
+                    saveMessageToLocalStorage(data);
+                    updateChatList();
+                }
+            });
+        }
+
+        // Sohbet yükleme fonksiyonu
+        function loadChat(roomId, userId, userName, userImage, userHeadline, isOnline) {
+            if (socket && currentRoomId) {
+                socket.emit('leave_room', currentRoomId);
+            }
+            
+            currentRoomId = roomId;
+            currentChatUser = {
+                id: userId,
+                name: userName,
+                image: userImage,
+                headline: userHeadline,
+                online: isOnline
+            };
+            
+            if (socket) {
+                socket.emit('join_room', roomId);
+                socket.emit('get_chat_history', roomId);
+            }
+            
+            updateChatHeader(userName, userImage, userHeadline, isOnline);
+            loadChatHistory(roomId);
+            
+            // Mesaj göndermeyi aktif et
+            messageInput.disabled = false;
+            sendButton.disabled = false;
+            
+            // Video call butonlarını göster
+            videoCallBtn.classList.remove('hidden');
+            dynamicVideoCallBtn.classList.remove('hidden');
+            moreOptionsBtn.classList.remove('hidden');
+            
+            // Video call linkini güncelle
+            videoCallBtn.href = `videocallTutor.html?room=${roomId}&tutee=${encodeURIComponent(userName)}`;
+            dynamicVideoCallBtn.href = `videocallTutor.html?room=${roomId}&tutee=${encodeURIComponent(userName)}`;
+        }
+
+        // Mesaj gönderme fonksiyonu
+        function sendMessage() {
+            const message = messageInput.value.trim();
+            if (message === '' || !socket || !currentRoomId || !currentChatUser) return;
+
+            const messageData = {
+                roomId: currentRoomId,
+                author: currentUser.id,
+                authorName: currentUser.fullName,
+                recipient: currentChatUser.id,
+                message: message,
+                timestamp: new Date().toISOString(),
+                time: new Date().toLocaleTimeString('en-US', { 
+                    hour: 'numeric', 
+                    minute: '2-digit',
+                    hour12: true 
+                })
+            };
+
+            socket.emit('send_message', messageData);
+            
+            // Mesajı hemen göster
+            displayMessage({
+                ...messageData,
+                author: currentUser.fullName
+            });
+            
+            // localStorage'a kaydet
+            saveMessageToLocalStorage(messageData);
+            
+            messageInput.value = '';
+        }
+
+        // Mesajı localStorage'a kaydetme
+        function saveMessageToLocalStorage(messageData) {
+            const key = `chat_${currentRoomId}`;
+            const messages = JSON.parse(localStorage.getItem(key) || '[]');
+            messages.push(messageData);
+            localStorage.setItem(key, JSON.stringify(messages));
+        }
+
+        // Chat geçmişini yükleme
+        function loadChatHistory(roomId) {
+            const key = `chat_${roomId}`;
+            const messages = JSON.parse(localStorage.getItem(key) || '[]');
+            
+            chatMessages.innerHTML = '';
+            
+            if (messages.length === 0) {
+                const welcomeDiv = document.createElement('div');
+                welcomeDiv.className = 'text-center text-gray-500 dark:text-gray-400 py-8';
+                welcomeDiv.innerHTML = `
+                    <span class="material-symbols-outlined text-4xl mb-2">chat</span>
+                    <p>Start a conversation with ${currentChatUser.name}</p>
+                    <p class="text-sm mt-2">Send your first message!</p>
+                `;
+                chatMessages.appendChild(welcomeDiv);
+                return;
+            }
+            
+            messages.forEach(data => {
+                displayMessage({
+                    ...data,
+                    author: data.authorName || data.author
+                });
+            });
+            
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Mesaj gösterme fonksiyonu
+        function displayMessage(data) {
+            const isOwnMessage = data.author === currentUser.fullName || data.author === currentUser.id;
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = isOwnMessage 
+                ? 'flex items-start gap-3 justify-end' 
+                : 'flex items-start gap-3';
+
+            // Session teklifi mesajları için özel format
+            if (data.type === 'session_proposal') {
+                messageDiv.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-8"
+                            style='background-image: url("${currentChatUser ? currentChatUser.image : 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80'}");'>
+                        </div>
+                        <div class="max-w-md">
+                            <div class="bg-slate-100 dark:bg-slate-700 p-4 rounded-lg rounded-tl-none">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="material-symbols-outlined text-primary">event</span>
+                                    <p class="text-sm font-medium text-slate-900 dark:text-slate-200">Session Proposal</p>
+                                </div>
+                                <p class="text-sm text-slate-800 dark:text-slate-200">${data.message}</p>
+                                <div class="mt-2 pt-2 border-t border-slate-300 dark:border-slate-600">
+                                    <p class="text-xs text-slate-600 dark:text-slate-400">
+                                        <strong>Date:</strong> ${data.sessionData?.month} ${data.sessionData?.date}, ${data.sessionData?.year}<br>
+                                        <strong>Time:</strong> ${data.sessionData?.time}
+                                    </p>
+                                </div>
+                            </div>
+                            <span class="text-xs text-slate-400 dark:text-slate-500 mt-1 block">${data.time}</span>
+                        </div>
+                    </div>
+                `;
+            } else if (!isOwnMessage) {
+                messageDiv.innerHTML = `
+                    <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-8"
+                        style='background-image: url("${currentChatUser ? currentChatUser.image : 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80'}");'>
+                    </div>
+                    <div class="max-w-md">
+                        <div class="bg-slate-100 dark:bg-slate-700 p-3 rounded-lg rounded-tl-none">
+                            <p class="text-sm text-slate-800 dark:text-slate-200">${data.message}</p>
+                        </div>
+                        <span class="text-xs text-slate-400 dark:text-slate-500 mt-1 block">${data.time}</span>
+                    </div>
+                `;
+            } else {
+                messageDiv.innerHTML = `
+                    <div class="max-w-md">
+                        <div class="bg-primary p-3 rounded-lg rounded-br-none">
+                            <p class="text-sm text-white">${data.message}</p>
+                        </div>
+                        <span class="text-xs text-slate-400 dark:text-slate-500 mt-1 block text-right">${data.time}</span>
+                    </div>
+                `;
+            }
+
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Chat listeyi güncelleme
+        function updateChatList() {
+            // Chat listesini yenile
+            const chatList = document.getElementById('chat-list').querySelector('.p-2');
+            const activeRoomId = currentRoomId;
+            const activeUserId = currentChatUser ? currentChatUser.id : null;
+            
+            chatList.innerHTML = '';
+            loadTuteeChats();
+            
+            // Aktif chat'i yeniden işaretle
+            if (activeRoomId) {
+                document.querySelectorAll('.chat-btn').forEach(btn => {
+                    if (btn.getAttribute('data-room-id') === activeRoomId) {
+                        btn.classList.add('active-chat');
+                        btn.click();
+                    }
+                });
+            }
+        }
+
+        // Sohbet Başlığını Güncelleme
+        function updateChatHeader(name, image, headline, isOnline) {
+            const statusColor = isOnline ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400';
+            const statusText = isOnline ? 'Online' : 'Offline';
+            const statusRingColor = isOnline ? 'online-dot' : 'offline-dot';
+
+            document.getElementById('chat-user-name').textContent = name;
+            document.getElementById('chat-user-status-text').textContent = statusText;
+            document.getElementById('chat-user-status-text').className = `${statusColor} text-xs font-medium`;
+            
+            const avatarDiv = document.querySelector('#chat-user-avatar div');
+            avatarDiv.style.backgroundImage = `url('${image}')`;
+            
+            const statusDot = document.getElementById('chat-user-status');
+            statusDot.className = `absolute bottom-0 right-0 block h-2.5 w-2.5 rounded-full ring-2 ring-white dark:ring-background-dark ${statusRingColor}`;
+            
+            document.getElementById('chat-user-status-text').innerHTML = `
+                ${headline}<br>
+                <span class="${statusColor}">${statusText}</span>
+            `;
+        }
+
+        // --- TAKVİM FONKSİYONLARI ---
+
+        function generateCalendar() {
+            const calendarDays = document.getElementById('calendar-days');
+            const currentMonthElement = document.getElementById('current-month');
+
+            const monthNames = ["January", "February", "March", "April", "May", "June",
+                "July", "August", "September", "October", "November", "December"
+            ];
+            currentMonthElement.textContent = `${monthNames[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
+
+            calendarDays.innerHTML = '';
+
+            const weekDays = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+            weekDays.forEach(day => {
+                const dayElement = document.createElement('p');
+                dayElement.className = 'text-slate-600 dark:text-slate-400 text-xs font-bold leading-normal flex h-10 w-full items-center justify-center';
+                dayElement.textContent = day;
+                calendarDays.appendChild(dayElement);
+            });
+
+            const firstDay = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
+            const lastDay = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0);
+
+            const startingDay = firstDay.getDay();
+            for (let i = 0; i < startingDay; i++) {
+                const emptyDay = document.createElement('div');
+                emptyDay.className = 'h-10 w-full';
+                calendarDays.appendChild(emptyDay);
+            }
+
+            const today = new Date();
+            for (let day = 1; day <= lastDay.getDate(); day++) {
+                const dayButton = document.createElement('button');
+                dayButton.className = 'day-btn h-10 w-full text-slate-800 dark:text-slate-200 text-sm font-medium leading-normal';
+
+                const dayDiv = document.createElement('div');
+                dayDiv.className = 'flex size-full items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-slate-800';
+
+                const isToday = today.getDate() === day &&
+                    today.getMonth() === currentDate.getMonth() &&
+                    today.getFullYear() === currentDate.getFullYear();
+
+                if (isToday) {
+                    dayDiv.classList.add('today');
+                }
+
+                dayDiv.textContent = day;
+                dayButton.appendChild(dayDiv);
+                calendarDays.appendChild(dayButton);
+
+                dayButton.addEventListener('click', function () {
+                    selectDay(day);
+                });
+            }
+
+            // Sadece mevcut ay ve yıl için seçili günü güncelle
+            if (selectedDay && 
+                currentDate.getMonth() === new Date().getMonth() && 
+                currentDate.getFullYear() === new Date().getFullYear()) {
+                
+                const dayButtons = document.querySelectorAll('.day-btn');
+                dayButtons.forEach(button => {
+                    if (button.querySelector('div').textContent == selectedDay) {
+                        const div = button.querySelector('div');
+                        div.className = 'flex size-full items-center justify-center rounded-full bg-primary text-white';
+                    }
+                });
+            }
+        }
+
+        function selectDay(day) {
+            const dayButtons = document.querySelectorAll('.day-btn');
+
+            dayButtons.forEach(button => {
+                const div = button.querySelector('div');
+                // Bugün olanı kontrol et ve bugün sınıfını koru
+                const isToday = div.classList.contains('today');
+                div.className = 'flex size-full items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-slate-800';
+                
+                if (isToday) {
+                    div.classList.add('today');
+                }
+            });
+
+            dayButtons.forEach(button => {
+                if (button.querySelector('div').textContent == day) {
+                    const div = button.querySelector('div');
+                    div.className = 'flex size-full items-center justify-center rounded-full bg-primary text-white';
+                    selectedDay = day;
+                }
+            });
+
+            updateAvailableTimes();
+            updateSelectedTimeText();
+        }
+
+        function updateAvailableTimes() {
+            const timeSlots = document.getElementById('time-slots');
+            const availableTimesTitle = document.getElementById('available-times-title');
+
+            timeSlots.innerHTML = '';
+
+            if (selectedDay) {
+                availableTimesTitle.textContent = `Available Times for ${getMonthName(currentDate.getMonth())} ${selectedDay}`;
+
+                const times = ['9:00 AM', '10:00 AM', '11:00 AM', '2:00 PM', '3:00 PM', '4:00 PM'];
+
+                times.forEach(time => {
+                    const timeButton = document.createElement('button');
+                    timeButton.className = 'time-btn flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-slate-100 dark:bg-slate-800 px-4 text-slate-800 dark:text-slate-200 hover:bg-primary/20 dark:hover:bg-primary/30 hover:text-primary dark:hover:text-white text-sm font-medium leading-normal';
+                    timeButton.textContent = time;
+
+                    timeButton.addEventListener('click', function () {
+                        selectTime(time);
+                    });
+
+                    timeSlots.appendChild(timeButton);
+                });
+            } else {
+                availableTimesTitle.textContent = 'Available Times';
+            }
+
+            selectedTime = null;
+        }
+
+        function selectTime(time) {
+            const timeButtons = document.querySelectorAll('.time-btn');
+
+            timeButtons.forEach(button => {
+                button.classList.remove('selected-time', 'bg-primary', 'text-white');
+                button.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-800', 'dark:text-slate-200');
+            });
+
+            timeButtons.forEach(button => {
+                if (button.textContent === time) {
+                    button.classList.add('selected-time', 'bg-primary', 'text-white');
+                    button.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-800', 'dark:text-slate-200');
+                    selectedTime = time;
+                }
+            });
+
+            updateSelectedTimeText();
+        }
+
+        function getMonthName(monthIndex) {
+            const monthNames = ["January", "February", "March", "April", "May", "June",
+                "July", "August", "September", "October", "November", "December"
+            ];
+            return monthNames[monthIndex];
+        }
+
+        function getDayName(date) {
+            const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+            return dayNames[date.getDay()];
+        }
+
+        function updateSelectedTimeText() {
+            const proposeBtn = document.getElementById('propose-time-btn');
+            if (selectedDay && selectedTime) {
+                proposeBtn.querySelector('span').textContent = `Propose ${getMonthName(currentDate.getMonth())} ${selectedDay} at ${selectedTime}`;
+            } else if (selectedDay) {
+                proposeBtn.querySelector('span').textContent = `Select a time for ${getMonthName(currentDate.getMonth())} ${selectedDay}`;
+            } else if (selectedTime) {
+                proposeBtn.querySelector('span').textContent = `Select a day for ${selectedTime}`;
+            } else {
+                proposeBtn.querySelector('span').textContent = 'Propose Selected Time';
+            }
+        }
+
+        document.getElementById('prev-month').addEventListener('click', function () {
+            currentDate.setMonth(currentDate.getMonth() - 1);
+            selectedDay = null;
+            selectedTime = null;
+            generateCalendar();
+            updateAvailableTimes();
+            updateSelectedTimeText();
+        });
+
+        document.getElementById('next-month').addEventListener('click', function () {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            selectedDay = null;
+            selectedTime = null;
+            generateCalendar();
+            updateAvailableTimes();
+            updateSelectedTimeText();
+        });
+
+        // Session oluşturma fonksiyonu
+        document.getElementById('propose-time-btn').addEventListener('click', function () {
+            if (!currentChatUser) {
+                alert('Please select a tutee first');
+                return;
+            }
+            
+            if (selectedDay && selectedTime) {
+                const sessionDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), selectedDay);
+                
+                // Saati parse et
+                const [timeStr, ampm] = selectedTime.split(' ');
+                const [hours, minutes] = timeStr.split(':').map(Number);
+                let hour = hours;
+                
+                if (ampm === 'PM' && hour < 12) hour += 12;
+                if (ampm === 'AM' && hour === 12) hour = 0;
+                
+                sessionDate.setHours(hour, minutes, 0, 0);
+                
+                // Benzersiz bir ID oluştur
+                const sessionId = 'session_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+                
+                const session = {
+                    id: sessionId,
+                    tutorId: currentUser.id,
+                    tutorName: currentUser.fullName,
+                    tutorImage: currentUser.profileImage,
+                    tutorHeadline: currentUser.headline,
+                    tuteeId: currentChatUser.id,
+                    tuteeName: currentChatUser.name,
+                    tuteeImage: currentChatUser.image,
+                    tuteeHeadline: currentChatUser.headline,
+                    day: getDayName(sessionDate),
+                    date: selectedDay,
+                    month: getMonthName(currentDate.getMonth()),
+                    year: currentDate.getFullYear(),
+                    time: selectedTime,
+                    fullDate: sessionDate.toISOString(),
+                    createdAt: new Date().toISOString(),
+                    roomId: currentRoomId,
+                    proposedBy: 'tutor'
+                };
+
+                // Mevcut session'ları al
+                const sessions = JSON.parse(localStorage.getItem('tutorSessions') || '[]');
+                
+                // Yeni session'ı ekle
+                sessions.push(session);
+                
+                // localStorage'a kaydet
+                localStorage.setItem('tutorSessions', JSON.stringify(sessions));
+                
+                // Mesaj olarak session teklifini gönder
+                const messageData = {
+                    roomId: currentRoomId,
+                    author: currentUser.id,
+                    authorName: currentUser.fullName,
+                    recipient: currentChatUser.id,
+                    message: `Session proposed for ${getMonthName(currentDate.getMonth())} ${selectedDay} at ${selectedTime}`,
+                    type: 'session_proposal',
+                    sessionData: session,
+                    timestamp: new Date().toISOString(),
+                    time: new Date().toLocaleTimeString('en-US', { 
+                        hour: 'numeric', 
+                        minute: '2-digit',
+                        hour12: true 
+                    })
+                };
+
+                if (socket) {
+                    socket.emit('send_message', messageData);
+                }
+                
+                // Mesajı hemen göster
+                displayMessage({
+                    ...messageData,
+                    author: currentUser.fullName
+                });
+                
+                // localStorage'a kaydet
+                saveMessageToLocalStorage(messageData);
+                
+                // Kullanıcıya bilgi ver
+                alert(`Session proposed to ${currentChatUser.name} for ${getMonthName(currentDate.getMonth())} ${selectedDay} at ${selectedTime}!\n\nThey will be notified.`);
+                
+                // Seçimleri sıfırla
+                selectedDay = null;
+                selectedTime = null;
+                generateCalendar();
+                updateAvailableTimes();
+                updateSelectedTimeText();
+            } else {
+                alert('Please select both a day and a time');
+            }
+        });
+
+        // Gönder butonu
+        sendButton.addEventListener('click', sendMessage);
+
+        // Enter tuşu ile gönder
+        messageInput.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // More options butonu
+        moreOptionsBtn.addEventListener('click', function() {
+            alert('More options coming soon!');
+        });
+    });
+    </script>
+</body>
+</html>

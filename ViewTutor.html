@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tutor Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#2b8cee",
+            "background-light": "#f6f7f8",
+            "background-dark": "#101922",
+          },
+          fontFamily: {
+            "display": ["Lexend", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="font-display">
+<div class="relative flex h-screen min-h-screen w-full flex-col bg-background-light dark:bg-background-dark group/design-root overflow-hidden">
+<div class="flex h-full flex-row">
+<aside class="flex h-full w-64 flex-col justify-between border-r border-gray-200 dark:border-gray-700 bg-white dark:bg-background-dark p-4">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User profile picture of John Doe" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDdH7t3H88h3oQa2nA8Yev1he66JI7lN0rJJHntlTE5N2mvAUyJ70LKG-Fi2Z4Tl3HBqkxu_bH_Jkltj07yss3ViS9O2H1sgsP0y9OzYjMzMeF7U_iqmf3TYOpQ4OL9bKx4Vf6TOEFPcpaSlRY6cX3yhb6u6dBxvRbinUofdOif6bDGGPl0bwU30R2npU0i1npUCQ3kj2ytDFzQ7hiWtqlflEwV0wlap8K6tBaHuxF_bLBjNF5Wq--a4nf9-DdM--FP2KCq-nLx_TY");'></div>
+<div class="flex flex-col">
+<h1 class="text-slate-900 dark:text-white text-base font-medium leading-normal">John Doe</h1>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">Student</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2 mt-4">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" href="main.html">
+<span class="material-symbols-outlined text-slate-800 dark:text-slate-200">dashboard</span>
+<p class="text-slate-800 dark:text-slate-200 text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" href="chat.html">
+<span class="material-symbols-outlined text-slate-800 dark:text-slate-200">chat</span>
+<p class="text-slate-800 dark:text-slate-200 text-sm font-medium leading-normal">Messages</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 dark:bg-primary/20" href="find_tutor.html">
+<span class="material-symbols-outlined text-primary font-bold">group</span>
+<p class="text-primary text-sm font-bold leading-normal">Tutors</p>
+</a>
+</nav>
+</div>
+<div class="flex flex-col gap-4">
+<div class="flex flex-col gap-1 border-t border-gray-200 dark:border-gray-700 pt-4">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" href="settings.html">
+<span class="material-symbols-outlined text-slate-800 dark:text-slate-200">settings</span>
+<p class="text-slate-800 dark:text-slate-200 text-sm font-medium leading-normal">Settings</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" href="Login.html">
+<span class="material-symbols-outlined text-slate-800 dark:text-slate-200">logout</span>
+<p class="text-slate-800 dark:text-slate-200 text-sm font-medium leading-normal">Log Out</p>
+</a>
+</div>
+</div>
+</aside>
+<main class="flex-1 flex flex-col">
+<header class="flex h-16 shrink-0 items-center justify-between border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-background-dark px-6">
+<div class="flex items-center gap-2">
+<a class="flex items-center justify-center size-8 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800" href="find_tutor.html">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-300">arrow_back</span>
+</a>
+<h2 class="text-lg font-bold text-slate-900 dark:text-white" id="pageTitle">Tutor Profile</h2>
+</div>
+<div class="flex items-center gap-4">
+<a href="chat.html" class="flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-bold text-white hover:bg-primary/90">
+<span class="material-symbols-outlined text-base">chat_bubble</span>
+<span>Message</span>
+</a>
+</div>
+</header>
+<div class="flex-1 overflow-y-auto p-6">
+<div class="mx-auto max-w-4xl">
+<div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+<div class="flex flex-col items-center rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-background-dark p-6 md:col-span-1">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-32" id="tutorImage" data-alt="Profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAxiTn6lSWTSAuxmbj2NbmvX57bzUdmG0hMzBJ82mYMQgPzkOftOvLynHNbudPAUb8PnY8t5pQQ5IM_Glj3ltg52QjKnbXtZ51rygtIcr-i3ENfgUf8CBUOqO8u7QOl8VZ54LzO79Z0TdnQoOj1S_hmqd6Uike4XNaR3R6ZAoFB_R1Xwh0ib0WcdW6tL8T-D2Uu483YK9UEZhISMQ1vRiOoB9N3PMVbuvI3rAgV69-bl-xXFY6_HlMOknX4bfY-su0tk4J_adePyhU");'></div>
+<h3 class="mt-4 text-2xl font-bold text-slate-900 dark:text-white" id="tutorName">Loading...</h3>
+<p class="mt-1 text-sm text-slate-500 dark:text-slate-400" id="tutorHeadline">Loading tutor information...</p>
+<div class="my-3 flex items-center justify-center gap-1" id="tutorRating">
+<span class="material-symbols-outlined text-lg text-amber-400" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-lg text-amber-400" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-lg text-amber-400" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-lg text-amber-400" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-lg text-amber-400">star</span>
+<span class="ml-1 text-sm text-slate-500 dark:text-slate-400">(0 Reviews)</span>
+</div>
+<div class="mt-4 w-full border-t border-gray-200 dark:border-gray-700 pt-4">
+<h4 class="font-semibold text-slate-900 dark:text-white">Tutor Details</h4>
+<div class="mt-3 space-y-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-base">school</span>
+<span class="text-sm text-slate-600 dark:text-slate-300" id="tutorExperience">Experience: Loading...</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-base">attach_money</span>
+<span class="text-sm text-slate-600 dark:text-slate-300" id="tutorRate">Rate: $--/hr</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-base">check_circle</span>
+<span class="text-sm text-slate-600 dark:text-slate-300" id="tutorStatus">Status: Loading...</span>
+</div>
+</div>
+</div>
+<div class="mt-4 w-full border-t border-gray-200 dark:border-gray-700 pt-4">
+<h4 class="font-semibold text-slate-900 dark:text-white">Subjects Taught</h4>
+<div class="mt-2 flex flex-wrap gap-2" id="tutorSubjects">
+<span class="rounded-full bg-primary/10 px-3 py-1 text-sm text-primary dark:bg-primary/20">Loading...</span>
+</div>
+</div>
+<button class="mt-6 flex w-full items-center justify-center gap-2 rounded-lg border border-slate-300 dark:border-slate-600 px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700">
+<span class="material-symbols-outlined text-base">calendar_today</span>
+<span>Schedule Session</span>
+</button>
+</div>
+<div class="flex flex-col gap-6 md:col-span-2">
+<div class="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-background-dark p-6">
+<h4 class="text-lg font-bold text-slate-900 dark:text-white">About Me</h4>
+<p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300" id="tutorAbout">
+Loading tutor information...
+</p>
+</div>
+<div class="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-background-dark p-6">
+<h4 class="text-lg font-bold text-slate-900 dark:text-white">Availability</h4>
+<div class="mt-4">
+<div id="availabilityCalendar" class="space-y-3">
+<!-- Availability will be dynamically generated here -->
+<p class="text-sm text-slate-500 dark:text-slate-400">Loading availability...</p>
+</div>
+</div>
+</div>
+<div class="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-background-dark p-6">
+<h4 class="text-lg font-bold text-slate-900 dark:text-white">Reviews</h4>
+<div class="mt-4 flex flex-col gap-4" id="tutorReviews">
+<div class="text-center py-6">
+<p class="text-slate-500 dark:text-slate-400">No reviews yet. Be the first to review this tutor!</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    // URL parametrelerinden tutor adını al
+    const urlParams = new URLSearchParams(window.location.search);
+    const tutorName = urlParams.get('tutor');
+    
+    if (tutorName) {
+        loadTutorProfile(decodeURIComponent(tutorName));
+    } else {
+        showErrorMessage("Tutor not specified.");
+    }
+    
+    function loadTutorProfile(tutorName) {
+        const users = JSON.parse(localStorage.getItem('tutorLoopUsers') || '[]');
+        const tutor = users.find(user => 
+            user.role === 'tutor' && 
+            user.fullName === tutorName
+        );
+        
+        if (tutor) {
+            // Sayfayı tutor bilgileriyle doldur
+            document.title = `${tutor.fullName} - TutorLoop`;
+            document.getElementById('pageTitle').textContent = `${tutor.fullName}'s Profile`;
+            document.getElementById('tutorName').textContent = tutor.fullName;
+            document.getElementById('tutorHeadline').textContent = tutor.headline || 'Professional Tutor';
+            document.getElementById('tutorAbout').textContent = tutor.about || 'No information provided.';
+            document.getElementById('tutorExperience').textContent = `Experience: ${tutor.experience || 'Not specified'}`;
+            document.getElementById('tutorRate').textContent = `Rate: $${tutor.hourlyRate || '--'}/${tutor.currency || 'USD'} per hour`;
+            document.getElementById('tutorStatus').textContent = tutor.acceptingStudents ? 'Status: Accepting new students' : 'Status: Not accepting new students';
+            
+            // Profil resmi
+            const tutorImage = document.getElementById('tutorImage');
+            tutorImage.style.backgroundImage = `url('${tutor.profileImage || 'https://lh3.googleusercontent.com/aida-public/AB6AXuAxiTn6lSWTSAuxmbj2NbmvX57bzUdmG0hMzBJ82mYMQgPzkOftOvLynHNbudPAUb8PnY8t5pQQ5IM_Glj3ltg52QjKnbXtZ51rygtIcr-i3ENfgUf8CBUOqO8u7QOl8VZ54LzO79Z0TdnQoOj1S_hmqd6Uike4XNaR3R6ZAoFB_R1Xwh0ib0WcdW6tL8T-D2Uu483YK9UEZhISMQ1vRiOoB9N3PMVbuvI3rAgV69-bl-xXFY6_HlMOknX4bfY-su0tk4J_adePyhU'}')`;
+            tutorImage.setAttribute('data-alt', `Profile picture of ${tutor.fullName}`);
+            
+            // Subjects'leri listele
+            const subjectsContainer = document.getElementById('tutorSubjects');
+            subjectsContainer.innerHTML = '';
+            
+            if (tutor.subjects && tutor.subjects.length > 0) {
+                tutor.subjects.forEach(subject => {
+                    const span = document.createElement('span');
+                    span.className = 'rounded-full bg-primary/10 px-3 py-1 text-sm text-primary dark:bg-primary/20';
+                    span.textContent = subject;
+                    subjectsContainer.appendChild(span);
+                });
+            } else {
+                const span = document.createElement('span');
+                span.className = 'rounded-full bg-slate-100 dark:bg-slate-700 px-3 py-1 text-sm text-slate-500 dark:text-slate-400';
+                span.textContent = 'No subjects specified';
+                subjectsContainer.appendChild(span);
+            }
+            
+            // Rating göster
+            const ratingContainer = document.getElementById('tutorRating');
+            const rating = tutor.rating || 0;
+            const reviewCount = tutor.reviewCount || 0;
+            
+            ratingContainer.innerHTML = generateStars(rating);
+            ratingContainer.innerHTML += `<span class="ml-1 text-sm text-slate-500 dark:text-slate-400">(${reviewCount} Review${reviewCount !== 1 ? 's' : ''})</span>`;
+            
+            // Availability göster
+            displayAvailability(tutor.availability);
+            
+            // Message linkini güncelle
+            const messageLink = document.querySelector('a[href="chat.html"]');
+            if (messageLink) {
+                messageLink.href = `chat.html?to=${encodeURIComponent(tutor.fullName)}`;
+            }
+            
+        } else {
+            showErrorMessage("Tutor profile not found.");
+        }
+    }
+    
+    function generateStars(rating) {
+        const fullStars = Math.floor(rating);
+        const hasHalfStar = rating % 1 >= 0.3 && rating % 1 <= 0.7;
+        const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+        
+        let starsHTML = '';
+        
+        // Full stars
+        for (let i = 0; i < fullStars; i++) {
+            starsHTML += `<span class="material-symbols-outlined text-lg text-amber-400" style="font-variation-settings: 'FILL' 1;">star</span>`;
+        }
+        
+        // Half star
+        if (hasHalfStar) {
+            starsHTML += `<span class="material-symbols-outlined text-lg text-amber-400" style="font-variation-settings: 'FILL' 1;">star_half</span>`;
+        } else if (rating % 1 > 0.7) {
+            starsHTML += `<span class="material-symbols-outlined text-lg text-amber-400" style="font-variation-settings: 'FILL' 1;">star</span>`;
+            emptyStars--;
+        }
+        
+        // Empty stars
+        for (let i = 0; i < emptyStars; i++) {
+            starsHTML += `<span class="material-symbols-outlined text-lg text-slate-300 dark:text-slate-600">star</span>`;
+        }
+        
+        return starsHTML;
+    }
+    
+    function displayAvailability(availability) {
+        const calendarContainer = document.getElementById('availabilityCalendar');
+        
+        if (!availability || Object.keys(availability).length === 0) {
+            calendarContainer.innerHTML = `
+                <div class="bg-slate-50 dark:bg-slate-800 rounded-lg p-4">
+                    <p class="text-sm text-slate-600 dark:text-slate-300">No availability information provided.</p>
+                </div>
+            `;
+            return;
+        }
+        
+        const days = [
+            { key: 'monday', name: 'Monday' },
+            { key: 'tuesday', name: 'Tuesday' },
+            { key: 'wednesday', name: 'Wednesday' },
+            { key: 'thursday', name: 'Thursday' },
+            { key: 'friday', name: 'Friday' },
+            { key: 'saturday', name: 'Saturday' },
+            { key: 'sunday', name: 'Sunday' }
+        ];
+        
+        let availabilityHTML = '';
+        
+        days.forEach(day => {
+            const hours = availability[day.key];
+            
+            if (hours && hours.length > 0) {
+                availabilityHTML += `
+                    <div class="bg-slate-50 dark:bg-slate-800 rounded-lg p-4">
+                        <div class="flex items-center justify-between">
+                            <span class="font-medium text-slate-800 dark:text-slate-200">${day.name}</span>
+                            <span class="text-sm text-primary">${hours.length} hour${hours.length !== 1 ? 's' : ''} available</span>
+                        </div>
+                        <div class="mt-2 flex flex-wrap gap-2">
+                            ${hours.map(hour => `
+                                <span class="bg-white dark:bg-slate-700 border border-primary/20 rounded-full px-3 py-1 text-xs text-slate-700 dark:text-slate-300">
+                                    ${hour}
+                                </span>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else {
+                availabilityHTML += `
+                    <div class="bg-slate-50 dark:bg-slate-800 rounded-lg p-4 opacity-60">
+                        <div class="flex items-center justify-between">
+                            <span class="font-medium text-slate-600 dark:text-slate-400">${day.name}</span>
+                            <span class="text-sm text-slate-500">Not available</span>
+                        </div>
+                    </div>
+                `;
+            }
+        });
+        
+        calendarContainer.innerHTML = availabilityHTML;
+    }
+    
+    function showErrorMessage(message) {
+        document.body.innerHTML = `
+            <div class="flex items-center justify-center min-h-screen">
+                <div class="text-center">
+                    <span class="material-symbols-outlined text-6xl text-red-500">error</span>
+                    <h2 class="mt-4 text-xl font-bold text-slate-900 dark:text-white">Error</h2>
+                    <p class="mt-2 text-slate-600 dark:text-slate-300">${message}</p>
+                    <a href="find_tutor.html" class="mt-6 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-white hover:bg-primary/90">
+                        <span class="material-symbols-outlined">arrow_back</span>
+                        Back to Tutors
+                    </a>
+                </div>
+            </div>
+        `;
+    }
+    
+    // Schedule Session butonu işlevi
+    document.querySelector('button span:contains("Schedule Session")').parentElement.addEventListener('click', function() {
+        const tutorName = document.getElementById('tutorName').textContent;
+        alert(`Scheduling a session with ${tutorName}. This feature would normally redirect to a scheduling page.`);
+    });
+});
+</script>
+</body>
+</html>

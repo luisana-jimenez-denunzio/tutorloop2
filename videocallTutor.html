@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tutor Video Call</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#2b8cee",
+            "background-light": "#f6f7f8",
+            "background-dark": "#101922",
+          },
+          fontFamily: {
+            "display": ["Lexend", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    
+    .popup-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .popup-content {
+      background: white;
+      padding: 2rem;
+      border-radius: 1rem;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+    
+    .dark .popup-content {
+      background: #1f2937;
+      color: white;
+    }
+  </style>
+</head>
+<body class="font-display">
+<div class="relative flex h-screen min-h-screen w-full flex-col bg-background-light dark:bg-background-dark group/design-root overflow-hidden">
+<div class="flex h-full flex-row">
+<aside class="flex h-full w-64 flex-col justify-between border-r border-gray-200 dark:border-gray-700 bg-white dark:bg-background-dark p-4">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User profile picture of John Doe" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDdH7t3H88h3oQa2nA8Yev1he66JI7lN0rJJHntlTE5N2mvAUyJ70LKG-Fi2Z4Tl3HBqkxu_bH_Jkltj07yss3ViS9O2H1sgsP0y9OzYjMzMeF7U_iqmf3TYOpQ4OL9bKx4Vf6TOEFPcpaSlRY6cX3yhb6u6dBxvRbinUofdOif6bDGGPl0bwU30R2npU0i1npUCQ3kj2ytDFzQ7hiWtqlflEwV0wlap8K6tBaHuxF_bLBjNF5Wq--a4nf9-DdM--FP2KCq-nLx_TY");'></div>
+<div class="flex flex-col">
+<h1 class="text-slate-900 dark:text-white text-base font-medium leading-normal">John Doe</h1>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">Student</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2 mt-4">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" href="TutorMain.html">
+<span class="material-symbols-outlined text-slate-800 dark:text-slate-200">dashboard</span>
+<p class="text-slate-800 dark:text-slate-200 text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 dark:bg-primary/20" href="chat.html">
+<span class="material-symbols-outlined text-primary font-bold">chat</span>
+<p class="text-primary text-sm font-bold leading-normal">Messages</p>
+</a>
+</nav>
+</div>
+<div class="flex flex-col gap-4">
+<div class="flex flex-col gap-1 border-t border-gray-200 dark:border-gray-700 pt-4">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" href="SettingsTutor.html">
+<span class="material-symbols-outlined text-slate-800 dark:text-slate-200">settings</span>
+<p class="text-slate-800 dark:text-slate-200 text-sm font-medium leading-normal">Settings</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" href="Login.html">
+<span class="material-symbols-outlined text-slate-800 dark:text-slate-200">logout</span>
+<p class="text-slate-800 dark:text-slate-200 text-sm font-medium leading-normal">Log Out</p>
+</a>
+</div>
+</div>
+</aside>
+<main class="flex-1 bg-gray-900 flex items-center justify-center p-8">
+<div class="w-full h-full flex flex-col items-center justify-center relative group">
+<div class="absolute top-1 left-4 flex items-center gap-2">
+<p class="text-white text-sm font-medium">Session with Jane Smith</p>
+<span class="h-2 w-2 rounded-full bg-red-500 animate-pulse"></span>
+</div>
+<div class="w-full h-full flex items-center justify-center p-16">
+<div class="relative w-full aspect-video max-w-6xl rounded-xl overflow-hidden shadow-2xl bg-black">
+<div class="w-full h-full bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD4CkdMV_ZgCL_8PXxofJn8Aww_jORS0GuUtF6rLL1aT0kSxZkSSpOVjucw57YCgyL0TJPSYTUEwZlhvpJg1hE1kk1C-Uo0v_FDqw6sZJ9Hx5RckkwRT0_71g3N6CpSsDqNsXOrXBY7-59sX3djOL0v2USdUs9zKnAU7JiKDhREY7oqFdhMK2aYxHigdSAFn7_IRweYq2a-BQMO7HuzL9yQ_YaYBy7pCaHpRsTMZbcA81wadrQiJ0U3K2FLBVQLjjP2kM0qFl6MofE");'></div>
+<div class="absolute bottom-4 right-4 w-48 h-32 rounded-lg overflow-hidden shadow-lg border-2 border-white/10">
+<div class="w-full h-full bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDdH7t3H88h3oQa2nA8Yev1he66JI7lN0rJJHntlTE5N2mvAUyJ70LKG-Fi2Z4Tl3HBqkxu_bH_Jkltj07yss3ViS9O2H1sgsP0y9OzYjMzMeF7U_iqmf3TYOpQ4OL9bKx4Vf6TOEFPcpaSlRY6cX3yhb6u6dBxvRbinUofdOif6bDGGPl0bwU30R2npU0i1npUCQ3kj2ytDFzQ7hiWtqlflEwV0wlap8K6tBaHuxF_bLBjNF5Wq--a4nf9-DdM--FP2KCq-nLx_TY");'></div>
+</div>
+<div class="absolute inset-x-0 bottom-4 flex items-center justify-center">
+<div class="flex items-center justify-center gap-4 rounded-full bg-black/40 px-4 py-2 backdrop-blur-sm">
+<button class="flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-white transition-colors hover:bg-white/30">
+<span class="material-symbols-outlined">mic</span>
+</button>
+<button class="flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-white transition-colors hover:bg-white/30">
+<span class="material-symbols-outlined">videocam</span>
+</button>
+<button id="endCallBtn" class="flex h-10 items-center justify-center gap-2 rounded-full bg-red-600 px-4 py-2 text-white transition-colors hover:bg-red-700">
+<span class="material-symbols-outlined">call_end</span>
+<span class="text-sm font-medium">End Call</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+<!-- Session Ended Popup -->
+<div id="sessionEndedPopup" class="popup-overlay">
+  <div class="popup-content">
+    <span class="material-symbols-outlined text-6xl text-red-500 mb-4">call_end</span>
+    <h2 class="text-2xl font-bold mb-2 text-gray-900 dark:text-white">Session Ended</h2>
+    <p class="text-gray-600 dark:text-gray-300 mb-6">Your video call session has been successfully ended.</p>
+    <a href="TutorMain.html" class="inline-flex items-center justify-center px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary/90 transition-all text-base font-bold">
+      <span class="material-symbols-outlined align-middle mr-2">rate_review</span>
+      Back to Dashboard
+    </a>
+  </div>
+</div>
+
+
+<script>
+  // End Call button functionality
+  document.getElementById('endCallBtn').addEventListener('click', function() {
+    document.getElementById('sessionEndedPopup').style.display = 'flex';
+  });
+
+  // Close popup when clicking outside
+  document.getElementById('sessionEndedPopup').addEventListener('click', function(e) {
+    if (e.target === this) {
+      this.style.display = 'none';
+    }
+  });
+</script>
+</body></html>
